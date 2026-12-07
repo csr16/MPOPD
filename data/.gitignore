@@ -1,0 +1,7 @@
+# Prepared training and validation data.
+/training/arpo_reasoning_mix/
+/validation/arpo_reasoning_mix/
+/training/m23k/
+/validation/m23k/
+# Gated datasets must be obtained with the user's own access.
+/testing/gpqa_diamond/*.jsonl

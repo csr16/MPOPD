@@ -1,0 +1,20 @@
+defaults:
+  - mpopd
+  - _self_
+
+data:
+  train_files: data/training/m23k/train.parquet
+  val_files: data/validation/m23k/val.parquet
+  train_max_samples: 5000
+  val_max_samples: 128
+  train_batch_size: 128
+
+actor_rollout_ref:
+  model:
+    path: Qwen/Qwen3-4B-Base
+  actor:
+    ppo_mini_batch_size: 64
+
+trainer:
+  experiment_name: mpopd_medical
+  save_freq: 200

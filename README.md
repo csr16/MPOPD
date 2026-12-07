@@ -22,10 +22,62 @@ To break this loop, we propose **Mixture Proposal On-Policy Distillation (MPOPD)
 
 ---
 
-## Code
+## Installation
 
-> [!NOTE]
-> The code is being prepared and will be released in this repository soon.
+Use Python 3.10 and a CUDA-enabled GPU environment.
+
+```bash
+conda create -n mpopd python=3.10
+conda activate mpopd
+pip install -r requirements.txt
+pip install flash-attn==2.8.3 --no-build-isolation
+```
+
+## Data
+
+The math training and validation data are included. See [data/README.md](data/README.md)
+for ARPO-10K, M23K, and GPQA-Diamond preparation. GPQA-Diamond is downloaded
+separately with your Hugging Face access.
+
+## Training
+
+Run from the repository root:
+
+```bash
+# Qwen3-1.7B-Base on DAPO-Math-17K
+bash verl/examples/mpopd/run_mpopd.sh
+
+# Qwen3-4B-Base on DAPO-Math-17K
+bash verl/examples/mpopd/run_mpopd.sh \
+  actor_rollout_ref.model.path=Qwen/Qwen3-4B-Base \
+  trainer.experiment_name=mpopd_math_4b
+
+# Qwen3-4B-Base on knowledge QA or medical data
+bash verl/examples/mpopd/run_mpopd.sh --config-name knowledge_qa
+bash verl/examples/mpopd/run_mpopd.sh --config-name medical
+```
+
+## Evaluation
+
+Evaluate the final checkpoint after training:
+
+```bash
+python math_eval/eval_math_benchmark.py mpopd_math
+python mcqa_eval/eval_mcqa_benchmark.py mpopd_knowledge_qa
+python medical_eval/eval_medical_benchmark.py mpopd_medical
+```
+
+## Implementation
+
+The training implementation is in
+[`ray_trainer.py`](verl/verl/trainer/ppo/ray_trainer.py), with loss functions in
+[`core_algos.py`](verl/verl/trainer/ppo/core_algos.py) and
+[`dp_actor.py`](verl/verl/workers/actor/dp_actor.py). Student and proposal state
+management is in [`fsdp_workers.py`](verl/verl/workers/fsdp_workers.py).
+
+This repository builds on [verl](https://github.com/volcengine/verl).
+Project code is provided under the [MIT license](LICENSE); the vendored verl
+framework retains its [Apache-2.0 license](verl/LICENSE).
 
 ---
 

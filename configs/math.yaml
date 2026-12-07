@@ -1,0 +1,17 @@
+defaults:
+  - mpopd
+  - _self_
+
+data:
+  train_files: data/training/DAPO-Math-17K/train.parquet
+  val_files:
+    - data/validation/AIME2024/test.parquet
+    - data/validation/AIME2025/test.parquet
+    - data/validation/AMC2023/test.parquet
+
+actor_rollout_ref:
+  model:
+    path: Qwen/Qwen3-1.7B-Base
+
+trainer:
+  experiment_name: mpopd_math

@@ -1,0 +1,15 @@
+defaults:
+  - mpopd
+  - _self_
+
+data:
+  train_files: data/training/arpo_reasoning_mix/train.parquet
+  val_files: data/validation/arpo_reasoning_mix/val.parquet
+
+actor_rollout_ref:
+  model:
+    path: Qwen/Qwen3-4B-Base
+
+trainer:
+  experiment_name: mpopd_knowledge_qa
+  save_freq: 200
